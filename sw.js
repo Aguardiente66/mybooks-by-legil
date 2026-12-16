@@ -1,7 +1,7 @@
 // Mise en mémoire de l'application pour qu'elle s'ouvre sans réseau.
 // Pour forcer une mise à jour chez tous les appareils, changer V.
 // Seuls les caches « mybooks- » sont gérés ici : d'autres sites du même compte partagent le même espace de stockage.
-const V = 'mybooks-v3', IMG = 'mybooks-img-v1';
+const V = 'mybooks-v4', IMG = 'mybooks-img-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'confidentialite.html'];
 
 self.addEventListener('install', e => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
       if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
       return net;
     }));
-  } else if (u.hostname === 'covers.openlibrary.org' || (u.hostname === 'catalogue.bnf.fr' && u.pathname === '/couverture')) {
+  } else if (u.hostname === 'is1-ssl.mzstatic.com' || u.hostname === 'covers.openlibrary.org' || (u.hostname === 'catalogue.bnf.fr' && u.pathname === '/couverture')) {
     // Couvertures (Open Library, BnF) : gardées après le premier affichage pour rester visibles hors ligne.
     e.respondWith(caches.open(IMG).then(c => c.match(r).then(hit => hit || fetch(r).then(res => {
       if (res && (res.ok || res.type === 'opaque')) c.put(r, res.clone());
