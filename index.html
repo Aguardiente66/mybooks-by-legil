@@ -204,12 +204,16 @@ select option{color:#3b4fd8;background:#fff}
 @media (prefers-color-scheme:dark){select option{color:#bcd0ff;background:#18223a}}
 
 /* livre de l'accueil */
-#hsw{width:min(68vw,270px);margin:0 auto 16px;user-select:none;-webkit-user-select:none}
+#hsw{width:clamp(124px,18vh,190px);margin:0 auto 8px;user-select:none;-webkit-user-select:none}
 .bkw{position:relative;width:100%;aspect-ratio:1}
 .bkw img,.bkw canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:15.5%}
 .bkw img{box-shadow:0 10px 26px rgba(90,50,220,.35);pointer-events:none}
 .bkw canvas{touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.bkt{display:flex;justify-content:space-between;gap:4px;margin:8px -14px 0}
+.bkt{display:flex;justify-content:space-between;gap:4px;width:256px;margin:4px 0 0 calc(50% - 128px)}
+#home{padding-bottom:6px}
+#home #hpic{margin:10px auto 0;border-width:3px;border-radius:18px;box-sizing:border-box}
+#home .sig{margin:8px 0 2px}
+#home .tmdb{font-size:.68rem}
 #hsw .bkl{flex:1;min-width:0;background:none!important;border:0!important;box-shadow:none!important;padding:8px 2px;font-weight:700;font-size:.78rem;letter-spacing:.03em;color:var(--bt);opacity:.55;transition:opacity .25s}
 #hsw .bkl[aria-checked=true]{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:#8141ed}
 #hsw .bkl:focus-visible{outline:2px solid var(--ring);outline-offset:-2px;border-radius:10px}
@@ -1259,7 +1263,7 @@ window.addEventListener('popstate',function(e){
   if(SC.open&&st.k!=='scan')scanStop();
   if((st.k==='dlg'&&!dlg)||(st.k==='film'&&!hid)){history.back();return}
   if(dlg&&st.k!=='dlg'){clearTimeout(tmr);if(tctl)tctl.abort();job=null;$('ed').classList.remove('on');cur=null}
-  if(hid&&st.k!=='film'&&st.k!=='dlg'){hid=null;$('hq').value='';$('hres').innerHTML='';$('hpic').style.display=''}
+  if(hid&&st.k!=='film'&&st.k!=='dlg'){hid=null;$('hq').value='';$('hres').innerHTML='';$('hpic').style.display='';homeFit()}
   if(st.k==='dir')cwd=st.cwd||null;else if(st.k!=='dlg'&&st.k!=='film')cwd=null;
   render();
 });
@@ -1277,7 +1281,7 @@ function hfxFill(){
   if(gs[g0])$('hfg').value=g0;if(ds[d0])$('hfd').value=d0;hfxN();
 }
 function hfind(q){var n=hnorm(q).trim();if(!n)return[];return discsAll().filter(function(d){return hsup(d)&&hnorm([d.t,d.a,d.se,d.y,d.e,d.bc,(d.g||[]).join(' ')].join(' ')).indexOf(n)>-1}).sort(function(a,b){return a.t.localeCompare(b.t,'fr',{sensitivity:'base'})})}
-function hclear(){hid=null;navPop('film');$('hres').innerHTML='';$('hpic').style.display=''}
+function hclear(){hid=null;navPop('film');$('hres').innerHTML='';$('hpic').style.display='';homeFit()}
 function hlist(r){
   hid=null;navPop('film');$('hpic').style.display='none';
   if(!r.length){$('hres').innerHTML='<p class="m" style="text-align:center">Aucun livre trouvé.</p>';return}
@@ -1311,12 +1315,11 @@ function icon(x,v){
   function tb(a,b,s){x.fillStyle='#1b1660';x.beginPath();x.rect(a,b,88*s,122*s);x.fill();x.stroke();x.fillStyle='#8fb4ff';x.fillRect(a+12*s,b+14*s,64*s,84*s);x.fillStyle='#2f3fb8';for(var i=0;i<4;i++)x.fillRect(a+21*s,b+(26+i*17)*s,(i===3?28:46)*s,7*s)}
   if(v==='phy')bk(106,62,1.15);else if(v==='num')tb(128,44,1.2);else{bk(40,78,1);tb(212,66,1)}
 }
-function count(v){return discsAll().filter(function(d){return v==='all'||(v==='num')===(d.f==='Numérique'||d.f==='Livre audio')}).length}
 function mk(v){
   var l=document.createElement('canvas'),r=document.createElement('canvas');l.width=r.width=TW;l.height=r.height=TH;icon(l.getContext('2d'),v);
-  var x=r.getContext('2d'),n=count(v),f='"Archivo Black",system-ui,sans-serif',s=74;x.textAlign='center';x.fillStyle='#4a2fc0';
-  do{x.font=s+'px '+f;s-=2}while(x.measureText(NM[v]).width>TW-84&&s>20);
-  x.fillText(NM[v],TW*.54,112);x.font='38px '+f;x.fillStyle='#8141ed';x.fillText(n+(n>1?' livres':' livre'),TW*.54,176);
+  var x=r.getContext('2d'),f='"Archivo Black",system-ui,sans-serif',s=100;x.textAlign='center';x.fillStyle='#4a2fc0';
+  do{x.font=s+'px '+f;s-=2}while(x.measureText(NM[v]).width>TW-58&&s>20);
+  x.fillText(NM[v],TW*.53,TH*.5+s*.36);
   return {l:l,r:r};
 }
 function tx(v){return tex[v]||(tex[v]=mk(v))}
@@ -1835,10 +1838,18 @@ document.addEventListener('paste',function(e){
 $('f-eds').addEventListener('error',function(e){var b=e.target.closest&&e.target.closest('button');if(b)b.remove()},true);
 $('f-cvc').onclick=function(){$('f-cvb').hidden=!$('f-cvb').hidden};
 ['f-t','f-a'].forEach(function(i){$(i).addEventListener('input',function(){if(!poster&&!job)setCover('')})});
-function route(){var l=location.hash==='#liste';$('home').style.display=l?'none':'';$('app').style.display=l?'':'none';window.scrollTo(0,0);if(l)render();else{hcount();if(bookDraw)bookDraw()}}
+// Le logo prend la place qui reste, pour que l'accueil tienne sur un écran.
+function homeFit(){
+  var h=$('home'),im=$('hpic');if(h.style.display==='none'||im.style.display==='none'||$('hfx').open||$('hres').innerHTML)return;
+  im.style.width=im.style.height='0px';var cs=getComputedStyle(h),w=h.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),a=window.innerHeight-(h.getBoundingClientRect().bottom+window.scrollY)-2;
+  var s=Math.floor(Math.max(120,Math.min(a,w,620)));im.style.width=im.style.height=s+'px';
+}
+window.addEventListener('resize',homeFit);window.addEventListener('load',homeFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(homeFit);
+$('hfx').addEventListener('toggle',homeFit);
+function route(){var l=location.hash==='#liste';$('home').style.display=l?'none':'';$('app').style.display=l?'':'none';window.scrollTo(0,0);if(l)render();else{hcount();if(bookDraw)bookDraw();homeFit()}}
 window.addEventListener('hashchange',route);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
-$('ver').textContent='Version 6';
+$('ver').textContent='Version 7';
 warn();render();pull();route();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))(function(){
   var had=!!navigator.serviceWorker.controller,done=false;
