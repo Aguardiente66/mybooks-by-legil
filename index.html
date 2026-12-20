@@ -14,7 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 14px 80px}
+main{max-width:640px;margin:0 auto;padding:16px 14px calc(80px + env(safe-area-inset-bottom,0px))}
 h1{font-size:1.5rem;margin:4px 0 2px;letter-spacing:-.01em}
 .sub{color:var(--mut);margin:0 0 14px}
 .bar{display:flex;gap:8px;margin-bottom:10px}
@@ -415,6 +415,8 @@ select option{color:#3b4fd8;background:#fff}
 #bfc{width:100%;margin-top:8px}
 .cvbt{display:flex;flex-direction:column;gap:6px;flex:none}#f-rec{font-size:.82rem;padding:7px 12px}
 .crr{display:flex;gap:8px}.crr button{flex:1}
+#home{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#8141ed;z-index:2147483647;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1850,7 +1852,7 @@ $('hfx').addEventListener('toggle',homeFit);
 function route(){var l=location.hash==='#liste';$('home').style.display=l?'none':'';$('app').style.display=l?'':'none';window.scrollTo(0,0);if(l)render();else{hcount();if(bookDraw)bookDraw();homeFit()}}
 window.addEventListener('hashchange',route);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
-$('ver').textContent='Version 9';
+$('ver').textContent='Version 10';
 warn();render();pull();route();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))(function(){
   var had=!!navigator.serviceWorker.controller,done=false;
