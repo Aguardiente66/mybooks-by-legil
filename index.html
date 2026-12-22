@@ -271,7 +271,13 @@ select option{color:#3b4fd8;background:#fff}
 #ed .sheet #f-t,#ed .sheet #save{background-image:var(--au),linear-gradient(90deg,#5a3ad0,#8141ed 35%,#ca64f6 75%,#d9a0ff)!important;background-clip:padding-box,padding-box,padding-box,padding-box,padding-box,border-box!important}
 #ed .sheet #save{position:relative}
 #ed .sheet #save::after{content:"";position:absolute;left:11%;width:78%;height:12px;bottom:-13px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%2012%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22q%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235a3ad0%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%239b4bea%22%2F%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23d591f6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ac7ee1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M2%209%20Q150%20-3%20298%204%20Q150%204%202%209Z%22%20fill%3D%22url%28%23q%29%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;pointer-events:none}
-#ed .sheet .foot{margin-bottom:12px}
+/* boutons de la fiche : en haut, toujours visibles (version 13) */
+#ed{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+#ed .sheet .fbar{position:sticky;top:0;z-index:40;flex-wrap:nowrap;margin:4px -14px 6px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 16px;background:#f6f8ff;box-shadow:0 8px 12px -10px rgba(60,30,160,.45)}
+#ed .sheet .fbar button{flex:1 1 0;min-width:0;min-height:44px;padding-left:4px;padding-right:4px;white-space:nowrap}
+#ed .sheet .fbar #save{flex-grow:1.25}
+@media (max-width:360px){#ed .sheet .fbar button{font-size:.88rem}}
+@media (prefers-color-scheme:dark){#ed .sheet .fbar{background:var(--bg)}}
 #edt{font-family:'Archivo Black',Inter,sans-serif!important;font-weight:400!important;background:linear-gradient(90deg,#4a2fc0,#8141ed 45%,#c44dff);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;letter-spacing:-.01em;display:inline-block;transform:skewX(-8deg);transform-origin:left}
 #ed #sg{margin-top:3px}
 #ed #sg::before{content:"";display:block;flex:none;height:12px;margin:0 11% 3px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%2012%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22q%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235a3ad0%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%239b4bea%22%2F%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23d591f6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ac7ee1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M2%209%20Q150%20-3%20298%204%20Q150%204%202%209Z%22%20fill%3D%22url%28%23q%29%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;pointer-events:none}
@@ -508,6 +514,11 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
 <div id="ed" role="dialog" aria-modal="true" aria-label="Fiche du livre">
   <div class="sheet">
     <h1 id="edt">Ajouter un livre</h1>
+    <div class="foot fbar">
+      <button class="p" id="save">Enregistrer</button>
+      <button id="cancel">Annuler</button>
+      <button class="del" id="del">Supprimer</button>
+    </div>
     <label for="f-t">Titre ou ISBN (tape pour chercher)</label><input id="f-t" autocomplete="off">
     <button type="button" id="f-cam" class="cam"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Scanner le code-barres</button>
     <button type="button" id="f-chain">Scanner plusieurs livres à la chaîne</button>
@@ -539,11 +550,6 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
       <div><label for="f-l">Prêté à</label><input id="f-l" placeholder="Vide = chez toi"></div>
     </div>
     <label for="f-n">Notes</label><textarea id="f-n" rows="3" maxlength="2000"></textarea>
-    <div class="foot">
-      <button class="p" id="save">Enregistrer</button>
-      <button id="cancel">Annuler</button>
-      <button class="del" id="del">Supprimer</button>
-    </div>
   </div>
 </div>
 
@@ -847,7 +853,7 @@ function open(id){
   fs0.map(function(f){return{id:f.id,l:fp(f)}}).sort(function(a,b){return a.l.localeCompare(b.l,'fr',{sensitivity:'base'})}).forEach(function(f){fo+='<option value="'+f.id+'">'+esc(f.l)+'</option>'});
   $('f-d').innerHTML=fo;$('f-d').value=id?(d.fo||''):(cwd||'');$('f-s').value=d.s||'a';$('f-l').value=d.l||'';$('f-n').value=d.n||'';$('f-r').value=d.pg||'';$('f-o').value=d.ov||'';growN();
   $('del').style.display=id?'':'none';$('scmsg').textContent='';
-  $('ed').classList.add('on');if(!(history.state&&history.state.k==='dlg'))navPush('dlg');
+  $('ed').classList.add('on');$('ed').scrollTop=0;if(!(history.state&&history.state.k==='dlg'))navPush('dlg');
 }
 function close(){clearTimeout(tmr);if(tctl)tctl.abort();if(job&&!job.id)job=null;$('ed').classList.remove('on');cur=null;navPop('dlg')}
 $('add').onclick=function(){open(null)};
@@ -1856,7 +1862,7 @@ function route(){var l=location.hash==='#liste';$('home').style.display=l?'none'
 window.addEventListener('hashchange',route);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 $('totop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
-$('ver').textContent='Version 12';
+$('ver').textContent='Version 13';
 warn();render();pull();route();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))(function(){
   var had=!!navigator.serviceWorker.controller,done=false;

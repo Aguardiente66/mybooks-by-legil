@@ -10,10 +10,11 @@ Données personnelles : voir la [politique de confidentialité](https://aguardie
 
 ## Versions
 
-Le numéro est le même partout : en bas des Réglages (« Version 12 ») et dans `sw.js` (`mybooks-v12`). Il augmente de 1 à chaque nouvelle version de l’application.
+Le numéro est le même partout : en bas des Réglages (« Version 13 ») et dans `sw.js` (`mybooks-v13`). Il augmente de 1 à chaque nouvelle version de l’application.
 
 | Version | Date | Changements |
 |---|---|---|
+| 13 | 22/12/2026 | Fiches « Ajouter un livre » et « Modifier le livre » : boutons Enregistrer, Annuler et Supprimer en haut, toujours visibles. |
 | 12 | 22/12/2026 | Flèche pour remonter toujours visible sur la page « Ma collection ». |
 | 11 | 22/12/2026 | Page « Ma collection » : boutons Exporter et Importer en haut, avec un message après chaque action ; flèche pour remonter en haut de la liste (apparaît après défilement). |
 | 10 | 20/12/2026 | Barre du bas du téléphone (navigation par gestes) en mauve #8141ed, marges du bas, page Confidentialité citant les quatre applis. |
