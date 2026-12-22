@@ -1852,11 +1852,11 @@ function homeFit(){
 }
 window.addEventListener('resize',homeFit);window.addEventListener('load',homeFit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(homeFit);
 $('hfx').addEventListener('toggle',homeFit);
-function route(){var l=location.hash==='#liste';$('home').style.display=l?'none':'';$('app').style.display=l?'':'none';window.scrollTo(0,0);if(l)render();else{hcount();if(bookDraw)bookDraw();homeFit()}}
+function route(){var l=location.hash==='#liste';$('home').style.display=l?'none':'';$('app').style.display=l?'':'none';$('totop').classList.toggle('on',l);window.scrollTo(0,0);if(l)render();else{hcount();if(bookDraw)bookDraw();homeFit()}}
 window.addEventListener('hashchange',route);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
-(function(){var b=$('totop');function up(){b.classList.toggle('on',$('app').style.display!=='none'&&window.scrollY>400)}window.addEventListener('scroll',up,{passive:true});window.addEventListener('hashchange',up);b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})}})();
-$('ver').textContent='Version 11';
+$('totop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+$('ver').textContent='Version 12';
 warn();render();pull();route();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))(function(){
   var had=!!navigator.serviceWorker.controller,done=false;
