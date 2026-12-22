@@ -416,6 +416,8 @@ select option{color:#3b4fd8;background:#fff}
 .cvbt{display:flex;flex-direction:column;gap:6px;flex:none}#f-rec{font-size:.82rem;padding:7px 12px}
 .crr{display:flex;gap:8px}.crr button{flex:1}
 #home{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+#hd .ftop{margin:0 0 14px}#hd .ftop button{white-space:nowrap}
+#totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:4;width:48px;height:48px;min-width:0;padding:0;margin:0;border:0!important;background:transparent!important;box-shadow:none!important;color:#7a4cf0!important;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px rgba(255,255,255,.9))}#totop.on{opacity:1;pointer-events:auto}
 html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#8141ed;z-index:2147483647;pointer-events:none}
 </style>
 </head>
@@ -440,6 +442,11 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
 <main id="app" style="display:none">
   <div id="hd">
   <div class="ttl"><a class="back" href="#" aria-label="Accueil" title="Accueil"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg></a><h1><a href="#">Ma collection</a></h1></div>
+  <div class="foot ftop">
+    <button id="exp" title="Exporter une sauvegarde de ma collection">Exporter</button>
+    <button id="imp">Importer</button>
+    <input id="file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+  </div>
   <div class="bar">
     <input id="q" type="search" placeholder="Rechercher un titre, un auteur, un prêt…" aria-label="Rechercher">
   </div>
@@ -465,11 +472,6 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
   <div id="bc"></div>
   </div>
   <ul id="list"></ul>
-  <div class="foot">
-    <button id="exp">Exporter (sauvegarde)</button>
-    <button id="imp">Importer</button>
-    <input id="file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
-  </div>
   <p class="m" id="stmsg"></p>
   <details><summary>Réglages</summary>
     <div id="gsec" hidden>
@@ -482,6 +484,7 @@ html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
   </details>
 </main>
 
+<button type="button" id="totop" aria-label="Remonter en haut de la liste" title="Remonter en haut"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l-8 8h5v10h6V11h5z"/></svg></button>
 <div id="toast" role="status"></div>
 <div id="scan" role="dialog" aria-modal="true" aria-label="Scanner un code-barres">
   <div class="scw"><video id="scv" playsinline muted autoplay></video><div class="scf"></div></div>
@@ -1214,8 +1217,8 @@ function growN(){growT('f-n');growT('f-o')}
 $('f-n').addEventListener('input',function(){growT('f-n')});
 $('f-o').addEventListener('input',function(){growT('f-o')});
 function dayStr(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function expDone(msg){try{localStorage.setItem(BK,String(Date.now()))}catch(e){}status();if(msg)$('stmsg').textContent=msg+' '+$('stmsg').textContent}
-function expCancel(){$('stmsg').textContent='Sauvegarde annulée : rien n’a été enregistré. '+$('stmsg').textContent}
+function expDone(msg){try{localStorage.setItem(BK,String(Date.now()))}catch(e){}status();toast(msg||'Sauvegarde téléchargée.');if(msg)$('stmsg').textContent=msg+' '+$('stmsg').textContent}
+function expCancel(){toast('Sauvegarde annulée.');$('stmsg').textContent='Sauvegarde annulée : rien n’a été enregistré. '+$('stmsg').textContent}
 function expDownload(b,name){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);expDone('')}
 $('exp').onclick=function(){phExport().then(expRun)};
 function expRun(ph){
@@ -1248,8 +1251,8 @@ $('file').onchange=function(){
         if(!(x.id in idx)){items.push(x);n++}
         else if(items[idx[x.id]].del){x.u=Date.now();items[idx[x.id]]=x;n++}
       });
-      save();render();$('stmsg').textContent=n+' livre(s) importé(s).';
-    }catch(e){$('stmsg').textContent='Fichier invalide : choisis un export de My Books.'}
+      save();render();$('stmsg').textContent=n+' livre(s) importé(s).';toast(n+' livre(s) importé(s).');
+    }catch(e){$('stmsg').textContent='Fichier invalide : choisis un export de My Books.';toast('Fichier invalide : choisis un export de My Books.')}
   };
   r.readAsText(f);this.value='';
 };
@@ -1852,7 +1855,8 @@ $('hfx').addEventListener('toggle',homeFit);
 function route(){var l=location.hash==='#liste';$('home').style.display=l?'none':'';$('app').style.display=l?'':'none';window.scrollTo(0,0);if(l)render();else{hcount();if(bookDraw)bookDraw();homeFit()}}
 window.addEventListener('hashchange',route);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
-$('ver').textContent='Version 10';
+(function(){var b=$('totop');function up(){b.classList.toggle('on',$('app').style.display!=='none'&&window.scrollY>400)}window.addEventListener('scroll',up,{passive:true});window.addEventListener('hashchange',up);b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})}})();
+$('ver').textContent='Version 11';
 warn();render();pull();route();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))(function(){
   var had=!!navigator.serviceWorker.controller,done=false;
