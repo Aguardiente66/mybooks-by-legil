@@ -10,10 +10,11 @@ Données personnelles : voir la [politique de confidentialité](https://aguardie
 
 ## Versions
 
-Le numéro est le même partout : en bas des Réglages (« Version 14 ») et dans `sw.js` (`mybooks-v14`). Il augmente de 1 à chaque nouvelle version de l’application.
+Le numéro est le même partout : en bas des Paramètres (roue dentée de « Ma collection », « Version 15 ») et dans `sw.js` (`mybooks-v15`). Il augmente de 1 à chaque nouvelle version de l’application.
 
 | Version | Date | Changements |
 |---|---|---|
+| 15 | 25/12/2026 | Page « Ma collection » comme dans MyFilms et My Music : « Ajouter », un entonnoir pour les filtres et une roue dentée pour les paramètres (Exporter, Importer, nouveau dossier, compteur, Google). Toucher un livre affiche d’abord sa grande couverture ; la roue ouvre la modification. Étiquettes lisibles en thème sombre. |
 | 14 | 22/12/2026 | Livre de l’accueil : la sélection se déplace dans le même sens que la page. Fiches : les messages d’erreur s’affichent sous les boutons, toujours visibles. |
 | 13 | 22/12/2026 | Fiches « Ajouter un livre » et « Modifier le livre » : boutons Enregistrer, Annuler et Supprimer en haut, toujours visibles. |
 | 12 | 22/12/2026 | Flèche pour remonter toujours visible sur la page « Ma collection ». |
